@@ -1,0 +1,17 @@
+# Lance PostgreSQL en une commande : docker compose up -d
+# Les identifiants correspondent à ceux de backend/src/main/resources/application.properties
+services:
+  db:
+    image: postgres:16
+    container_name: applytrack-db
+    environment:
+      POSTGRES_DB: applytrack
+      POSTGRES_USER: applytrack
+      POSTGRES_PASSWORD: applytrack
+    ports:
+      - "5432:5432"
+    volumes:
+      - applytrack-data:/var/lib/postgresql/data   # pour garder les données quand on éteint le conteneur
+
+volumes:
+  applytrack-data:

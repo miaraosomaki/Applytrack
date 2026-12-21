@@ -1,0 +1,67 @@
+<header class="entete">
+  <div>
+    <h1>🎯 ApplyTrack</h1>
+    <p class="sous-titre">Garde la trace de tes candidatures, une carte à la fois.</p>
+  </div>
+
+  <div class="barre-outils">
+    <!-- (input) = déclenché à chaque lettre tapée -> recherche en direct -->
+    <input class="recherche" placeholder="🔍 Chercher une entreprise..."
+           [(ngModel)]="recherche" (input)="charger()">
+    <button class="btn" (click)="ouvrirAjout()">+ Nouvelle candidature</button>
+  </div>
+</header>
+
+<!-- Bandeau de stats -->
+@if (stats) {
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-nombre">{{ stats.total }}</span>
+      <span class="stat-label">candidatures</span>
+    </div>
+    <div class="stat">
+      <span class="stat-nombre">{{ stats.tauxReponse }}%</span>
+      <span class="stat-label">taux de réponse</span>
+    </div>
+    <div class="stat" [class.stat-alerte]="stats.aRelancer > 0">
+      <span class="stat-nombre">{{ stats.aRelancer }}</span>
+      <span class="stat-label">à relancer ⏰</span>
+    </div>
+  </section>
+}
+
+@if (messageErreur) {
+  <p class="message-erreur">{{ messageErreur }}</p>
+}
+
+<!-- Le tableau : une colonne par statut -->
+<main class="tableau">
+  @for (col of colonnes; track col.statut; let i = $index) {
+    <section class="colonne">
+      <h3 [style.border-bottom-color]="col.couleur">
+        {{ col.emoji }} {{ col.libelle }}
+        <span class="compteur">{{ candidaturesDe(col.statut).length }}</span>
+      </h3>
+
+      @for (c of candidaturesDe(col.statut); track c.id) {
+        <app-carte-candidature
+          [candidature]="c"
+          [premiereColonne]="i === 0"
+          [derniereColonne]="i === colonnes.length - 1"
+          (avancer)="avancer($event)"
+          (reculer)="reculer($event)"
+          (modifier)="ouvrirEdition($event)"
+          (supprimer)="supprimer($event)" />
+      } @empty {
+        <p class="vide">Rien ici pour l'instant</p>
+      }
+    </section>
+  }
+</main>
+
+@if (formulaireOuvert) {
+  <app-formulaire-candidature
+    [candidature]="candidatureEnEdition"
+    (sauvegarder)="sauvegarder($event)"
+    (annuler)="fermerFormulaire()" />
+}

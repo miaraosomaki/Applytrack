@@ -1,0 +1,48 @@
+<div class="fond-modal" (click)="annuler.emit()">
+  <!-- $event.stopPropagation() : évite de fermer la fenêtre quand on clique DANS le formulaire -->
+  <form class="modal" (click)="$event.stopPropagation()" (ngSubmit)="valider()">
+
+    <h2>{{ titre }}</h2>
+
+    <label>Entreprise *
+      <input name="entreprise" [(ngModel)]="modele.entreprise" placeholder="Ex : Capgemini">
+    </label>
+
+    <label>Poste *
+      <input name="poste" [(ngModel)]="modele.poste" placeholder="Ex : Alternance Dev Java">
+    </label>
+
+    <label>Statut
+      <select name="statut" [(ngModel)]="modele.statut">
+        @for (col of colonnes; track col.statut) {
+          <option [value]="col.statut">{{ col.emoji }} {{ col.libelle }}</option>
+        }
+      </select>
+    </label>
+
+    <label>Contact (recruteur)
+      <input name="contact" [(ngModel)]="modele.contact" placeholder="Ex : Mme Dupont">
+    </label>
+
+    <label>Lien de l'offre
+      <input name="lienOffre" [(ngModel)]="modele.lienOffre" placeholder="https://...">
+    </label>
+
+    <label>Date de candidature
+      <input type="date" name="dateCandidature" [(ngModel)]="modele.dateCandidature">
+    </label>
+
+    <label>Notes
+      <textarea name="notes" rows="3" [(ngModel)]="modele.notes" placeholder="Questions à préparer, infos utiles..."></textarea>
+    </label>
+
+    @if (erreur) {
+      <p class="erreur">{{ erreur }}</p>
+    }
+
+    <div class="boutons-form">
+      <button type="button" class="btn btn-secondaire" (click)="annuler.emit()">Annuler</button>
+      <button type="submit" class="btn">Enregistrer</button>
+    </div>
+  </form>
+</div>

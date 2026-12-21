@@ -1,0 +1,198 @@
+/* Styles globaux de l'appli.
+   Palette pastel (violet / bleu) pour que ça fasse un peu "cute" sans être trop chargé. */
+
+:root {
+  --fond: #f5f3ff;
+  --carte: #ffffff;
+  --principal: #7c3aed;
+  --principal-clair: #ede9fe;
+  --texte: #1f2937;
+  --texte-doux: #6b7280;
+  --alerte: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 2rem 0.5rem;
+}
+.entete h1 { margin: 0; color: var(--principal); }
+.sous-titre { margin: 0.2rem 0 0; color: var(--texte-doux); }
+
+.barre-outils { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.recherche {
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--principal-clair);
+  border-radius: 999px;
+  min-width: 240px;
+  font-size: 0.95rem;
+}
+.recherche:focus { outline: none; border-color: var(--principal); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  background: var(--principal);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn:hover { transform: scale(1.05); }
+.btn-secondaire { background: #e5e7eb; color: var(--texte); }
+
+.btn-mini {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+}
+.btn-mini:hover:not(:disabled) { background: var(--principal-clair); }
+.btn-mini:disabled { opacity: 0.25; cursor: default; }
+
+/* ---------- Stats ---------- */
+.stats { display: flex; gap: 1rem; padding: 1rem 2rem; flex-wrap: wrap; }
+.stat {
+  background: var(--carte);
+  border-radius: 16px;
+  padding: 0.8rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.08);
+}
+.stat-nombre { font-size: 1.8rem; font-weight: bold; color: var(--principal); }
+.stat-label { font-size: 0.85rem; color: var(--texte-doux); }
+.stat-alerte .stat-nombre { color: var(--alerte); }
+
+.message-erreur {
+  margin: 0 2rem;
+  padding: 0.8rem 1rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 12px;
+}
+
+/* ---------- Tableau (kanban) ---------- */
+.tableau {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 2rem 2rem;
+  overflow-x: auto; /* si l'écran est petit on scrolle horizontalement */
+  align-items: flex-start;
+}
+
+.colonne {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  padding: 0.8rem;
+  min-width: 230px;
+  flex: 1;
+}
+.colonne h3 {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 4px solid;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+.compteur {
+  background: var(--principal-clair);
+  color: var(--principal);
+  border-radius: 999px;
+  padding: 0 0.6rem;
+  font-size: 0.85rem;
+}
+.vide { color: var(--texte-doux); font-style: italic; text-align: center; font-size: 0.9rem; }
+
+/* ---------- Cartes ---------- */
+.carte {
+  background: var(--carte);
+  border-radius: 12px;
+  padding: 0.8rem;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+.carte h4 { margin: 0; }
+.carte .poste { margin: 0.2rem 0 0.5rem; color: var(--texte-doux); font-size: 0.9rem; }
+.carte .info { margin: 0.1rem 0; font-size: 0.82rem; }
+.carte .notes {
+  margin: 0.4rem 0;
+  font-size: 0.82rem;
+  background: var(--principal-clair);
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+.carte a { font-size: 0.82rem; color: var(--principal); }
+.actions { display: flex; justify-content: space-between; margin-top: 0.5rem; }
+
+.carte-relance { border: 2px solid var(--alerte); }
+.badge-relance {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+  animation: clignote 1.5s infinite;
+}
+@keyframes clignote { 50% { opacity: 0.5; } }
+
+/* ---------- Modal du formulaire ---------- */
+.fond-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 55, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+.modal {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h2 { margin-top: 0; color: var(--principal); }
+.modal label { display: block; font-size: 0.9rem; margin-bottom: 0.8rem; font-weight: 600; }
+.modal input, .modal select, .modal textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.7rem;
+  border: 2px solid var(--principal-clair);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.modal input:focus, .modal select:focus, .modal textarea:focus {
+  outline: none;
+  border-color: var(--principal);
+}
+.erreur { color: #b91c1c; font-size: 0.9rem; }
+.boutons-form { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }

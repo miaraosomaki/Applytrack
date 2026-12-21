@@ -1,0 +1,30 @@
+<div class="carte" [class.carte-relance]="aRelancer">
+
+  <!-- Petit badge qui clignote si il faut relancer -->
+  @if (aRelancer) {
+    <span class="badge-relance">⏰ À relancer ({{ joursDepuisChangement }} j)</span>
+  }
+
+  <h4>{{ candidature.entreprise }}</h4>
+  <p class="poste">{{ candidature.poste }}</p>
+
+  @if (candidature.contact) {
+    <p class="info">👤 {{ candidature.contact }}</p>
+  }
+  @if (candidature.dateCandidature) {
+    <p class="info">📅 {{ candidature.dateCandidature | date: 'dd/MM/yyyy' }}</p>
+  }
+  @if (candidature.notes) {
+    <p class="notes">{{ candidature.notes }}</p>
+  }
+  @if (candidature.lienOffre) {
+    <a [href]="candidature.lienOffre" target="_blank" rel="noopener">🔗 Voir l'offre</a>
+  }
+
+  <div class="actions">
+    <button class="btn-mini" (click)="reculer.emit(candidature)" [disabled]="premiereColonne" title="Reculer d'une étape">⬅️</button>
+    <button class="btn-mini" (click)="modifier.emit(candidature)" title="Modifier">✏️</button>
+    <button class="btn-mini" (click)="supprimer.emit(candidature)" title="Supprimer">🗑️</button>
+    <button class="btn-mini" (click)="avancer.emit(candidature)" [disabled]="derniereColonne" title="Avancer d'une étape">➡️</button>
+  </div>
+</div>
